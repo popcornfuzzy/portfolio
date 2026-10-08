@@ -1,7 +1,23 @@
+@font-face {
+  font-family: 'Dela Gothic One';
+  src: url('../fonts/dela-gothic-one-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light dark;
   --page: #f7f5f0;
   --ink: #292925;
+  --screen-bg: #fafafa;
+  --screen-text: #151515;
+  --screen-top: linear-gradient(#fff, #e0e0e0);
+  --screen-line: #8e8e8e;
+  --screen-cover: #ededed;
+  --screen-cover-text: #777;
+  --screen-battery: #333;
+  --screen-shadow: inset 0 0 4px #0002;
 }
 
 * {
@@ -71,22 +87,22 @@ a:focus-visible {
   font-weight: 700;
   letter-spacing: .035em;
   color: #292925;
-  background: #e7c5d2;
+  background: #ffaacb;
   border-radius: 17px 17px 0 0;
   margin-right: -7px;
   position: relative;
 }
 
 .tab:nth-child(2) {
-  background: #dcc7b5;
+  background: #ffcfa4;
 }
 
 .tab:nth-child(3) {
-  background: #ede7e0;
+  background: #cfffac;
 }
 
 .tab:nth-child(4) {
-  background: #cfcbc6;
+  background: #888766;
 }
 
 .tab:hover {
@@ -106,6 +122,14 @@ main {
   :root {
     --page: #242421;
     --ink: #f7f5f0;
+    --screen-bg: #20221f;
+    --screen-text: #f3f1e9;
+    --screen-top: linear-gradient(#343732, #222420);
+    --screen-line: #545a50;
+    --screen-cover: #343830;
+    --screen-cover-text: #dedfd4;
+    --screen-battery: #eceee6;
+    --screen-shadow: inset 0 0 5px #0009;
   }
 }
 
@@ -159,7 +183,9 @@ main {
   width: 100%;
   height: 100%;
   display: block;
-  mix-blend-mode: multiply
+  mix-blend-mode: normal;
+  -webkit-mask: url('../img/ipod-mask.svg') center / 100% 100% no-repeat;
+  mask: url('../img/ipod-mask.svg') center / 100% 100% no-repeat;
 }
 
 .display {
@@ -291,7 +317,7 @@ main {
 }
 
 .ipod>img {
-  clip-path: inset(5.5% 3% 5.5% .8% round 10%)
+  clip-path: none;
 }
 
 .display {
@@ -303,19 +329,19 @@ main {
   top: 17.6%;
   width: 45.5%;
   height: 66%;
-  background: #fafafa;
-  color: #151515;
+  background: var(--screen-bg);
+  color: var(--screen-text);
   padding: 0;
   display: flex;
   justify-content: space-between;
-  box-shadow: inset 0 0 4px #0002;
+  box-shadow: var(--screen-shadow);
   font-family: Arial, sans-serif
 }
 
 .display-top {
-  background: linear-gradient(#fff, #e0e0e0);
-  color: #161616;
-  border-bottom: 1px solid #8e8e8e;
+  background: var(--screen-top);
+  color: var(--screen-text);
+  border-bottom: 1px solid var(--screen-line);
   padding: 5px 7px;
   font-weight: 700;
   font-size: 9px;
@@ -330,9 +356,9 @@ main {
 .battery {
   width: 14px;
   height: 7px;
-  border: 1px solid #333;
+  border: 1px solid var(--screen-battery);
   position: relative;
-  background: linear-gradient(to right, #333 75%, transparent 75%);
+  background: linear-gradient(to right, var(--screen-battery) 75%, transparent 75%);
   background-clip: content-box;
   padding: 1px;
   flex-shrink: 0
@@ -345,7 +371,7 @@ main {
   top: 1px;
   width: 2px;
   height: 3px;
-  background: #333
+  background: var(--screen-battery)
 }
 
 .track {
@@ -358,8 +384,8 @@ main {
 .cover {
   width: 40px;
   height: 40px;
-  background: #ededed;
-  color: #777;
+  background: var(--screen-cover);
+  color: var(--screen-cover-text);
   font-size: 22px;
   box-shadow: 0 0 0 1px #0001
 }
@@ -389,7 +415,7 @@ main {
 .screen-bottom {
   font-size: 8px;
   line-height: 1.3;
-  color: #666;
+  color: var(--screen-text);
   border-top: 0;
   text-align: left;
   padding: 0 7px 7px;
@@ -447,5 +473,107 @@ main {
 
   .music-corner {
     width: 320px;
+  }
+}
+/* Seiteninhalte schreibst du direkt ins <main> der jeweiligen HTML-Datei. */
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 32px 35px;
+  gap: 32px;
+}
+
+main > :not(.music-corner) {
+  width: 100%;
+}
+
+.music-corner {
+  align-self: flex-end;
+  margin-top: auto;
+}
+
+@media (max-width: 700px) {
+  main {
+    padding: 24px 20px;
+    gap: 24px;
+  }
+}
+
+/* Das iPod-Gehäuse bleibt silbern; nur sein Display folgt dem Farbmodus. */
+@media (prefers-color-scheme: dark) {
+  .ipod {
+    filter: drop-shadow(0 9px 10px #0007);
+  }
+}
+
+/* Die Startseite: ein Titel in der Mitte, Fundstücke am Rand. */
+.home-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  justify-content: normal;
+  min-height: max(560px, calc(100svh - 47px));
+  padding: 40px 24px;
+  gap: 0;
+}
+
+.home-title {
+  margin: 0;
+  font-family: 'Dela Gothic One', Arial, sans-serif;
+  font-size: clamp(27px, 5.2vw, 48px);
+  font-weight: 400;
+  line-height: 1.14;
+  letter-spacing: -.045em;
+  text-align: center;
+}
+
+.home-title span {
+  display: block;
+}
+
+.home-page .music-corner {
+  position: absolute;
+  right: clamp(24px, 4vw, 64px);
+  bottom: clamp(32px, 6vh, 70px);
+  width: 270px;
+  margin: 0;
+}
+
+.home-page .ipod {
+  transform: rotate(-9deg);
+}
+
+.home-page .cover {
+  width: 32px;
+  height: 32px;
+}
+
+.home-page .display-top {
+  min-height: 19px;
+  padding: 4px 6px;
+  font-size: 8px;
+}
+
+.home-page .track {
+  padding: 4px 6px;
+  gap: 6px;
+}
+
+.home-page .screen-bottom {
+  padding: 0 6px 5px;
+  font-size: 7px;
+}
+
+@media (max-width: 700px) {
+  .home-page {
+    min-height: max(540px, calc(100svh - 40px));
+    padding: 32px 20px;
+  }
+
+  .home-page .music-corner {
+    width: 250px;
+    right: 26px;
+    bottom: 36px;
   }
 }

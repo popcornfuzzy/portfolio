@@ -1,27 +1,44 @@
 # Simons Portfolio
 
-Die Website besteht aktuell aus dem Header, einem hellen oder dunklen Hintergrund und dem Last.fm-iPod.
+## Wo du Inhalte änderst
 
-## Welche Datei ist wofür?
+Öffne die HTML-Datei der Seite, die du bearbeiten willst. Dort fügst du deine Inhalte an der markierten Stelle innerhalb von `<main>` ein. Texte, Abschnitte und Bilder gehören direkt in diese HTML-Datei.
 
-| Datei / Ordner | Bedeutung |
+| Seite | Datei |
 | --- | --- |
-| `index.html` | Startseite. |
-| `about.html` | Seite „About me“. Derzeit noch leer, abgesehen von Header und iPod. |
-| `contact.html` | Seite „Contact“. Derzeit noch leer, abgesehen von Header und iPod. |
-| `work/index.html` | Seite „Work“. Hier kommen später deine Arbeiten hin. |
-| `impressum.html` | Reservierte Seite für Impressum und Datenschutz. |
-| `404.html` | Seite für eine nicht gefundene Adresse. |
-| `assets/css/portfolio.css` | Das Aussehen: Header, Farben, Abstände und iPod. |
-| `assets/js/portfolio.js` | Die Funktionen: Navigation, Musiktitel laden und iPod bedienen. |
-| `assets/js/config.js` | Deine lokalen Last.fm-Einstellungen. Bleibt auf deinem Computer. |
-| `assets/js/config.example.js` | Vorlage der Einstellungen für neue Kopien des Projekts. |
-| `assets/img/` | Genau drei benötigte Bilder: Website-Symbol, iPod und seine Außenkontur. |
-| `_archive/` | Alte, unbenutzte Dateien als lokale Sicherung. Gehört nicht zur Website und wird nicht hochgeladen. |
-| `.git/` | GitHub-Versionsverwaltung. Wird von Git und GitHub Desktop verwaltet. |
-| `.gitignore` | Legt fest, welche lokalen Dateien nicht auf GitHub kommen. |
+| Startseite | `index.html` |
+| About me | `about.html` |
+| Arbeiten | `work/index.html` |
+| Kontakt | `contact.html` |
 
-**Du musst nicht alle Dateien bearbeiten.** Für das Design ist `portfolio.css` zuständig, für die Funktionen `portfolio.js` und für Last.fm `config.js`.
+Zum Beispiel:
+
+```html
+<main id="content">
+  <section>
+    <h1>Über mich</h1>
+    <p>Hier schreibst du deinen Text.</p>
+    <img src="assets/img/mein-foto.jpg" alt="Simon in seinem Atelier">
+  </section>
+</main>
+```
+
+Lege eigene Bilder in `assets/img/` und verwende ihren Namen im `src`-Attribut. Die Navigation steht ebenfalls als normales HTML in jeder Seite. Der iPod steht nur in `index.html`. Den Titel in der Mitte änderst du dort im `<h1 class="home-title">`.
+
+## Welche Dateien machen was?
+
+- HTML-Dateien enthalten den sichtbaren Aufbau und die Inhalte jeder Seite.
+- `assets/css/portfolio.css` bestimmt Farben, Schrift, Abstände und iPod-Design.
+- `assets/js/portfolio.js` bedient den iPod und lädt die Last.fm-Titel. Dort kommen keine Seiteninhalte hinein.
+- `assets/js/config.js` enthält lokale Last.fm-Einstellungen und bleibt privat.
+- `assets/js/config.example.js` ist eine leere Vorlage für diese Einstellungen.
+- `assets/img/` enthält Website-Symbol und iPod-Bilder.
+- `assets/fonts/` enthält die Titelschrift Dela Gothic One und ihre freie Lizenz.
+- `_archive/` enthält ältere Entwürfe als lokale Sicherung.
+
+## Last.fm einrichten
+
+Falls `assets/js/config.js` noch nicht existiert, kopiere `config.example.js` und nenne die Kopie `config.js`. Trage dort deinen Last.fm-API-Schlüssel ein. Die private Datei wird nicht auf GitHub hochgeladen.
 
 ## Website ansehen
 
@@ -32,11 +49,3 @@ python3 -m http.server 4321 --bind 127.0.0.1
 ```
 
 Dann http://127.0.0.1:4321/index.html öffnen.
-
-## Last.fm einrichten
-
-In `assets/js/config.js` steht dein Last.fm-Benutzername. Ergänze dort den API-Schlüssel bei `apiKey`. Nach dem Klonen kannst du die Datei aus `config.example.js` kopieren. Ohne Schlüssel zeigt der iPod einen Einrichtungshinweis.
-
-Der iPod zeigt Cover, Titel, Künstler, Album und Hörstatus. Das Click Wheel blättert durch die zehn letzten Titel, öffnet Profil und Titel oder aktualisiert die Anzeige. Er spielt keine Musik ab.
-
-`config.js` wird nicht auf GitHub hochgeladen. Bei einer Veröffentlichung der Website ist ein im Browser verwendeter API-Schlüssel für Besucher einsehbar. Ein Last.fm Shared Secret gehört niemals in diese Datei.

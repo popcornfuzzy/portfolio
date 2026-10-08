@@ -1,30 +1,129 @@
 (() => {
   'use strict';
-  const root = new URL('../../', document.currentScript.src);
-  const path = location.pathname;
-  const page = path.includes('/work/') ? 'work' : path.endsWith('about.html') ? 'about' : path.endsWith('contact.html') ? 'contact' : 'home';
-  const url = file => new URL(file, root).href;
-  const ipod = `<div class="ipod-wrap"><div class="ipod" aria-label="Mein Last.fm iPod"><img src="${url('assets/img/ipod.png')}" alt="Silberner iPod mit rundem Click Wheel"><div class="display" aria-live="polite"><div class="display-top"><span id="music-state">LAST.FM</span><span class="battery" aria-hidden="true"></span></div><a class="track" id="track-link" href="https://www.last.fm/user/popcornfuzzy" target="_blank" rel="noopener noreferrer"><span class="cover" id="cover">♫</span><span class="track-copy"><span class="track-title" id="track-title">Einen Moment …</span><span class="track-artist" id="track-artist">Musik wird geladen</span></span></a><div class="screen-bottom" id="music-bottom">Zuletzt gehörte Musik</div></div><button class="wheel-button wheel-menu" aria-label="Musikprofil auf Last.fm öffnen" title="Mein Last.fm" data-music="profile"></button><button class="wheel-button wheel-prev" aria-label="Älteren gehörten Titel anzeigen" title="Älterer Titel" data-music="older"></button><button class="wheel-button wheel-next" aria-label="Neueren gehörten Titel anzeigen" title="Neuerer Titel" data-music="newer"></button><button class="wheel-button wheel-main" aria-label="Angezeigten Titel auf Last.fm öffnen" title="Zum Titel" data-music="track"></button><button class="wheel-button wheel-refresh" aria-label="Last.fm-Daten aktualisieren" title="Aktualisieren" data-music="refresh"></button></div></div>`;
-  const pages = [
-    ['home', 'HOME', 'index.html'],
-    ['work', 'WORK', 'work/index.html'],
-    ['about', 'ABOUT ME', 'about.html'],
-    ['contact', 'CONTACT', 'contact.html']
-  ];
-  document.getElementById('app').innerHTML = `<div class="shell"><header class="topbar"><nav class="tabs" aria-label="Hauptnavigation">${pages.map(([id, label, file]) => `<a class="tab" href="${new URL(file, root).href}" ${page === id ? 'aria-current="page"' : ''}>${label}</a>`).join('')}</nav></header><main id="content" aria-label="Portfolio"><div class="music-corner">${ipod}</div></main></div>`;
-  if (!document.querySelector('.ipod')) return;
-  let tracks = [], selected = 0, loading = false;
-  const cfg = window.SITE?.lastfm;
-  if (!cfg?.anzeigen || !cfg.apiKey) {
-    document.getElementById('music-state').textContent = 'LAST.FM';
-    document.getElementById('track-title').textContent = cfg?.anzeigen ? 'Last.fm einrichten' : 'Musik auf Pause';
-    document.getElementById('track-artist').textContent = cfg?.anzeigen ? 'API-Schlüssel fehlt noch' : '';
-    document.getElementById('music-bottom').textContent = cfg?.benutzer || 'Mein Soundtrack';
-    document.querySelectorAll('[data-music]').forEach(button => { button.disabled = true; });
+
+  const player = document.querySelector('.ipod');
+  if (!player) return;
+
+  const settings = window.SITE?.lastfm;
+  const read = id => document.getElementById(id);
+  const buttons = [...document.querySelectorAll('[data-music]')];
+
+  if (!settings?.anzeigen || !settings.apiKey) {
+    read('track-title').textContent = settings?.anzeigen ? 'Last.fm einrichten' : 'Musik auf Pause';
+    read('track-artist').textContent = settings?.anzeigen ? 'API-Schlüssel fehlt noch' : '';
+    read('music-bottom').textContent = settings?.benutzer || 'Mein Soundtrack';
+    buttons.forEach(button => { button.disabled = true; });
     return;
   }
-  const showTrack = () => { const t = tracks[selected]; if (!t) return; const live = t['@attr']?.nowplaying === 'true'; const artist = typeof t.artist === 'object' ? t.artist['#text'] : t.artist; document.getElementById('music-state').textContent = live ? 'Jetzt läuft' : 'Zuletzt gehört'; document.getElementById('track-title').textContent = t.name; document.getElementById('track-artist').textContent = artist || ''; const link = document.getElementById('track-link'); link.href = /^https:\/\//.test(t.url) ? t.url : `https://www.last.fm/user/${encodeURIComponent(cfg.benutzer)}`; const cover = t.image?.slice().reverse().find(x => x['#text'])?.['#text']; const el = document.getElementById('cover'); el.textContent = '♫'; if (cover && /^https:\/\//.test(cover)) { const img = new Image(); img.alt = 'Albumcover'; img.src = cover; img.onerror = () => { el.textContent = '♫'; }; el.replaceChildren(img); } document.getElementById('music-bottom').textContent = typeof t.album === 'object' ? t.album['#text'] || '' : t.album || ''; document.querySelector('[data-music="older"]').disabled = selected >= tracks.length - 1; document.querySelector('[data-music="newer"]').disabled = selected === 0; };
-  const fetchTracks = async () => { if (loading || !cfg?.anzeigen) return; loading = true; const refresh = document.querySelector('[data-music="refresh"]'); refresh.disabled = true; try { const endpoint = new URL('https://ws.audioscrobbler.com/2.0/'); endpoint.search = new URLSearchParams({ method: 'user.getrecenttracks', user: cfg.benutzer, api_key: cfg.apiKey, format: 'json', limit: '10' }); const response = await fetch(endpoint, { signal: AbortSignal.timeout(12000) }); if (!response.ok) throw Error('Last.fm unavailable'); const data = await response.json(); if (data.error) throw Error('Last.fm error'); tracks = Array.isArray(data.recenttracks?.track) ? data.recenttracks.track : []; selected = 0; if (!tracks.length) { document.getElementById('track-title').textContent = 'Noch ganz still'; document.getElementById('track-artist').textContent = 'Keine Titel gefunden'; } else showTrack(); } catch { document.getElementById('music-state').textContent = 'Musik · offline'; if (!tracks.length) { document.getElementById('track-title').textContent = 'Kurz auf Pause'; document.getElementById('track-artist').textContent = 'Last.fm gerade nicht erreichbar'; } } finally { loading = false; refresh.disabled = false; } };
-  document.querySelectorAll('[data-music]').forEach(b => b.addEventListener('click', () => { const action = b.dataset.music; if (action === 'refresh') fetchTracks(); else if (action === 'older' && selected < tracks.length - 1) { selected++; showTrack(); } else if (action === 'newer' && selected > 0) { selected--; showTrack(); } else if (action === 'profile') window.open(`https://www.last.fm/user/${encodeURIComponent(cfg.benutzer)}`, '_blank', 'noopener,noreferrer'); else if (action === 'track') window.open(document.getElementById('track-link').href, '_blank', 'noopener,noreferrer'); }));
-  fetchTracks(); setInterval(() => { if (!document.hidden) fetchTracks(); }, 60000);
+
+  let tracks = [];
+  let selectedTrack = 0;
+  let isLoading = false;
+
+  function showTrack() {
+    const track = tracks[selectedTrack];
+    if (!track) return;
+
+    read('music-state').textContent = track['@attr']?.nowplaying === 'true'
+      ? 'Jetzt läuft'
+      : 'Zuletzt gehört';
+    read('track-title').textContent = track.name;
+    read('track-artist').textContent = typeof track.artist === 'object'
+      ? track.artist['#text'] || ''
+      : track.artist || '';
+    read('music-bottom').textContent = typeof track.album === 'object'
+      ? track.album['#text'] || ''
+      : track.album || '';
+
+    const link = read('track-link');
+    link.href = /^https:\/\//.test(track.url)
+      ? track.url
+      : `https://www.last.fm/user/${encodeURIComponent(settings.benutzer)}`;
+
+    const coverUrl = track.image?.slice().reverse().find(image => image['#text'])?.['#text'];
+    const cover = read('cover');
+    cover.replaceChildren('♫');
+    if (coverUrl && /^https:\/\//.test(coverUrl)) {
+      const image = new Image();
+      image.alt = 'Albumcover';
+      image.src = coverUrl;
+      image.onerror = () => cover.replaceChildren('♫');
+      cover.replaceChildren(image);
+    }
+
+    document.querySelector('[data-music="older"]').disabled = selectedTrack >= tracks.length - 1;
+    document.querySelector('[data-music="newer"]').disabled = selectedTrack === 0;
+  }
+
+  async function loadTracks() {
+    if (isLoading) return;
+    isLoading = true;
+    const refreshButton = document.querySelector('[data-music="refresh"]');
+    refreshButton.disabled = true;
+
+    try {
+      const endpoint = new URL('https://ws.audioscrobbler.com/2.0/');
+      endpoint.search = new URLSearchParams({
+        method: 'user.getrecenttracks',
+        user: settings.benutzer,
+        api_key: settings.apiKey,
+        format: 'json',
+        limit: '10'
+      });
+      const response = await fetch(endpoint, { signal: AbortSignal.timeout(12000) });
+      if (!response.ok) throw new Error('Last.fm ist gerade nicht erreichbar.');
+
+      const data = await response.json();
+      if (data.error) throw new Error('Last.fm hat einen Fehler gemeldet.');
+      tracks = Array.isArray(data.recenttracks?.track) ? data.recenttracks.track : [];
+      selectedTrack = 0;
+
+      if (tracks.length) {
+        showTrack();
+      } else {
+        read('track-title').textContent = 'Noch ganz still';
+        read('track-artist').textContent = 'Keine Titel gefunden';
+      }
+    } catch {
+      read('music-state').textContent = 'Musik · offline';
+      if (!tracks.length) {
+        read('track-title').textContent = 'Kurz auf Pause';
+        read('track-artist').textContent = 'Last.fm gerade nicht erreichbar';
+      }
+    } finally {
+      isLoading = false;
+      refreshButton.disabled = false;
+    }
+  }
+
+  buttons.forEach(button => button.addEventListener('click', () => {
+    switch (button.dataset.music) {
+      case 'refresh':
+        loadTracks();
+        break;
+      case 'older':
+        if (selectedTrack < tracks.length - 1) {
+          selectedTrack++;
+          showTrack();
+        }
+        break;
+      case 'newer':
+        if (selectedTrack > 0) {
+          selectedTrack--;
+          showTrack();
+        }
+        break;
+      case 'profile':
+        window.open(`https://www.last.fm/user/${encodeURIComponent(settings.benutzer)}`, '_blank', 'noopener,noreferrer');
+        break;
+      case 'track':
+        window.open(read('track-link').href, '_blank', 'noopener,noreferrer');
+        break;
+    }
+  }));
+
+  loadTracks();
+  window.setInterval(() => {
+    if (!document.hidden) loadTracks();
+  }, 60000);
 })();
