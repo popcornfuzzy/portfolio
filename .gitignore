@@ -1,31 +1,15 @@
-# Local files and private configuration
+# Lokale Dateien und private Einstellungen
 .DS_Store
 .env
 .env.*
-!.env.example
 *.log
+node_modules/
+assets/js/config.js
+
+# Frühere Entwürfe und lokale Arbeitsdateien
+_archive/
+design/
+tools/
 .freebuff/
 .codex/
 .agents/
-node_modules/
-/tools/
-/design/
-/_archive/
-/assets/js/data/site.js
-
-# Only assets used by the current portfolio
-/assets/*
-!/assets/css/
-!/assets/js/
-!/assets/img/
-/assets/css/*
-!/assets/css/portfolio.css
-/assets/js/*
-!/assets/js/portfolio.js
-!/assets/js/data/
-/assets/js/data/*
-!/assets/js/data/site.example.js
-/assets/img/*
-!/assets/img/favicon.svg
-!/assets/img/ipod.png
-!/assets/img/ipod-mask.svg

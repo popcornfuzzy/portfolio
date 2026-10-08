@@ -1,30 +1,42 @@
-# Simon Passenbrunner — Portfolio
+# Simons Portfolio
 
-Minimal static portfolio: folder-tab header, an off-white / off-black background following the browser's color scheme, and a Last.fm iPod using the original device image.
+Die Website besteht aktuell aus dem Header, einem hellen oder dunklen Hintergrund und dem Last.fm-iPod.
 
-## Local setup
+## Welche Datei ist wofür?
 
-1. Copy `assets/js/data/site.example.js` to `assets/js/data/site.js`.
-2. Set your Last.fm API key and username in the local configuration.
-3. Start a local server from the project folder:
+| Datei / Ordner | Bedeutung |
+| --- | --- |
+| `index.html` | Startseite. |
+| `about.html` | Seite „About me“. Derzeit noch leer, abgesehen von Header und iPod. |
+| `contact.html` | Seite „Contact“. Derzeit noch leer, abgesehen von Header und iPod. |
+| `work/index.html` | Seite „Work“. Hier kommen später deine Arbeiten hin. |
+| `impressum.html` | Reservierte Seite für Impressum und Datenschutz. |
+| `404.html` | Seite für eine nicht gefundene Adresse. |
+| `assets/css/portfolio.css` | Das Aussehen: Header, Farben, Abstände und iPod. |
+| `assets/js/portfolio.js` | Die Funktionen: Navigation, Musiktitel laden und iPod bedienen. |
+| `assets/js/config.js` | Deine lokalen Last.fm-Einstellungen. Bleibt auf deinem Computer. |
+| `assets/js/config.example.js` | Vorlage der Einstellungen für neue Kopien des Projekts. |
+| `assets/img/` | Genau drei benötigte Bilder: Website-Symbol, iPod und seine Außenkontur. |
+| `_archive/` | Alte, unbenutzte Dateien als lokale Sicherung. Gehört nicht zur Website und wird nicht hochgeladen. |
+| `.git/` | GitHub-Versionsverwaltung. Wird von Git und GitHub Desktop verwaltet. |
+| `.gitignore` | Legt fest, welche lokalen Dateien nicht auf GitHub kommen. |
 
-   ```sh
-   python3 -m http.server 4321 --bind 127.0.0.1
-   ```
+**Du musst nicht alle Dateien bearbeiten.** Für das Design ist `portfolio.css` zuständig, für die Funktionen `portfolio.js` und für Last.fm `config.js`.
 
-4. Open http://127.0.0.1:4321/index.html.
+## Website ansehen
 
-The local configuration is ignored by Git. Last.fm's API key is used by the browser, so a deployed frontend exposes that key to visitors. Never place a Last.fm shared secret or other private credential in this configuration.
+Im Projektordner einen lokalen Server starten:
 
-## iPod
+```sh
+python3 -m http.server 4321 --bind 127.0.0.1
+```
 
-The screen displays listening status, cover, song, artist and album. The click wheel opens the Last.fm profile, browses the ten most recent tracks, opens the selected track or refreshes the data. The widget refreshes every minute while the page is visible. It does not play audio.
+Dann http://127.0.0.1:4321/index.html öffnen.
 
-## Files
+## Last.fm einrichten
 
-- `assets/css/portfolio.css`: layout, header, light/dark mode and iPod appearance.
-- `assets/js/portfolio.js`: navigation and Last.fm functionality.
-- `assets/js/data/site.example.js`: configuration template without an API key.
-- `assets/img/ipod.png` and `ipod-mask.svg`: original housing and silhouette mask.
+In `assets/js/config.js` steht dein Last.fm-Benutzername. Ergänze dort den API-Schlüssel bei `apiKey`. Nach dem Klonen kannst du die Datei aus `config.example.js` kopieren. Ohne Schlüssel zeigt der iPod einen Einrichtungshinweis.
 
-Only the current website is tracked. Previous designs, source artwork and private helper files remain local and are excluded by `.gitignore`.
+Der iPod zeigt Cover, Titel, Künstler, Album und Hörstatus. Das Click Wheel blättert durch die zehn letzten Titel, öffnet Profil und Titel oder aktualisiert die Anzeige. Er spielt keine Musik ab.
+
+`config.js` wird nicht auf GitHub hochgeladen. Bei einer Veröffentlichung der Website ist ein im Browser verwendeter API-Schlüssel für Besucher einsehbar. Ein Last.fm Shared Secret gehört niemals in diese Datei.
