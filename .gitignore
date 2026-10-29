@@ -8,6 +8,7 @@ assets/js/config.js
 
 # Frühere Entwürfe und lokale Arbeitsdateien
 _archive/
+_backups/
 design/
 tools/
 .freebuff/

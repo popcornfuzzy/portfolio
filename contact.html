@@ -1,30 +1,78 @@
 <!doctype html>
 <html lang="de">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portfolio von Simon Passenbrunner">
-  <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#242421" media="(prefers-color-scheme: dark)">
-  <title>Contact — Simon Passenbrunner</title>
+  <meta name="description" content="Kontakt zu Simon Passenbrunner — Web &amp; Graphic Design, Linz.">
+  <meta name="theme-color" content="#f3f0e9">
+  <title>Kontakt — Simon Passenbrunner</title>
   <link rel="icon" href="assets/img/favicon.svg">
-  <link rel="stylesheet" href="assets/css/portfolio.css?v=15">
+  <link rel="stylesheet" href="assets/css/portfolio.css?v=19">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
+
 <body>
   <a class="skip" href="#content">Zum Inhalt</a>
-  <div class="shell">
-    <header class="topbar">
-      <nav class="tabs" aria-label="Hauptnavigation">
-        <a class="tab" href="index.html">HOME</a>
-        <a class="tab" href="work/index.html">WORK</a>
-        <a class="tab" href="about.html">ABOUT ME</a>
-        <a class="tab" href="contact.html" aria-current="page">CONTACT</a>
-      </nav>
-    </header>
 
-    <main id="content">
-      <!-- Füge deine Überschriften, Texte und Bilder hier direkt in diese HTML-Datei ein. -->
-    </main>
-  </div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="index.html">Simon Passenbrunner</a>
+      <nav class="tabs" aria-label="Hauptnavigation">
+        <a class="tab" href="index.html">Home</a>
+        <a class="tab" href="work/index.html">Work</a>
+        <a class="tab" href="about.html">About me</a>
+        <a class="tab" href="contact.html" aria-current="page">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="contact-head container">
+      <h1 class="contact-title">Sag hallo.</h1>
+      <p class="contact-lede">Fragen zu einer Arbeit, Feedback oder einfach ein guter Link — schreib mir. Ein paar
+        Sätze reichen.</p>
+      <a class="contact-mail" href="mailto:passenbrunnersimon@gmail.com">passenbrunnersimon@gmail.com</a>
+    </section>
+
+    <section class="contact-grid container">
+      <div>
+        <h2 class="visually-hidden">Kontakt</h2>
+        <p class="contact-note"><strong>Am schnellsten per E-Mail.</strong> Erzähl mir kurz, wer du bist und worum es
+          geht. Ich antworte, sobald ich nach der Schule am Rechner sitze.</p>
+        <p class="contact-note" style="margin-top: 22px;">Niederneukirchen, Oberösterreich</p>
+      </div>
+      <nav class="contact-links" aria-label="Weitere Links">
+        <a href="work/index.html">Arbeiten ansehen <span aria-hidden="true">→</span></a>
+        <a href="https://www.last.fm/user/popcornfuzzy" target="_blank" rel="noopener noreferrer">Last.fm <span
+            aria-hidden="true">↗</span></a>
+        <a href="impressum.html">Impressum <span aria-hidden="true">→</span></a>
+      </nav>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <h2 class="footer-cta">Schreib<br>mir.</h2>
+      <a class="footer-mail" href="mailto:passenbrunnersimon@gmail.com">passenbrunnersimon@gmail.com</a>
+      <div class="footer-columns">
+        <p class="footer-note">Grafikdesign, Typografie und Bewegtbild. Niederneukirchen, Oberösterreich.</p>
+        <nav class="footer-links" aria-label="Fußzeile">
+          <a href="work/index.html">Arbeiten</a>
+          <a href="about.html">Über mich</a>
+          <a href="contact.html">Kontakt</a>
+          <a href="impressum.html">Impressum</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Simon Passenbrunner</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/vendor/gsap/gsap.min.js" defer></script>
+  <script src="assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
 </body>
+
 </html>
