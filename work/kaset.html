@@ -4,12 +4,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="Kaset — eigenes App-Projekt von Simon Passenbrunner: Branding, App-Icon, Interface und Animation.">
-  <meta name="theme-color" content="#f3f0e9">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#181A1B" media="(prefers-color-scheme: dark)">
   <title>Kaset — Simon Passenbrunner</title>
   <link rel="icon" href="../assets/img/favicon.svg">
-  <link rel="stylesheet" href="../assets/css/portfolio.css?v=19">
-  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="../assets/css/portfolio.css?v=41">
 </head>
 
 <body>
@@ -17,13 +19,10 @@
 
   <header class="site-header">
     <div class="header-inner">
-      <a class="wordmark" href="../index.html">Simon
-        Passenbrunner</a>
+      <a class="wordmark" href="../index.html">Simon Passenbrunner</a>
       <nav class="tabs" aria-label="Hauptnavigation">
         <a class="tab" href="../index.html">Home</a>
-        <a class="tab" href="../work/index.html" aria-current="page">Work</a>
-        <a class="tab" href="../about.html">About me</a>
-        <a class="tab" href="../contact.html">Contact</a>
+        <a class="tab" href="../about.html">About</a>
       </nav>
     </div>
   </header>
@@ -31,14 +30,14 @@
   <main id="content">
     <section class="project-head container">
       <a class="back" href="index.html"><span class="arrow" aria-hidden="true">←</span>Alle Arbeiten</a>
-      <h1 class="project-title">Kaset</h1>
+      <h1 class="project-title" data-title-anim="kaset">Kaset</h1>
       <div class="project-intro">
-        <p class="project-lede">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante
-          venenatis dapibus posuere velit aliquet. Cras mattis consectetur purus sit amet fermentum.</p>
-        <dl class="project-meta">
+        <p class="project-lede">Kaset Plus ist eine von mir entwickelte App für den Mac die es Youtube Music Usern ermöglicht, Musik in einer gebündelten App, anstatt auf der Website zu hören. Grundidee kommt dabei nicht von mir sondern von einem Github User der den Code öffentlich zur Verfügung gestellt hat. Ich sah großes potenzial und habe beschlossen meine eigenen Features und Änderungen an der App vorzunehmen. Darunter: Komplette Überarbeitung der Lyrics mit mehreren Providern, schönen animationen, und intuitivem UI, aber auch Fehlende features wie eine richtige rechte Sidebar und die Möglichkeit Songs zu Playlists hinzuzufügen. Außerdem ein komplettes Rebranding des Markenauftrittes im Rahmen eines Schulprojektes.:</p>
+        <div class="project-aside">
+          <dl class="project-meta">
           <div>
             <dt>Jahr</dt>
-            <dd>2025</dd>
+            <dd>2025-jetzt</dd>
           </div>
           <div>
             <dt>Rolle</dt>
@@ -52,7 +51,8 @@
             <dt>Status</dt>
             <dd>Eigenes Projekt</dd>
           </div>
-        </dl>
+          </dl>
+        </div>
       </div>
     </section>
 
@@ -65,44 +65,24 @@
             </video>
           </div>
           <div class="film-side">
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Die Animation läuft als Endlosschleife.</p>
-            <a class="text-link" href="../assets/Kaset/Kaset%20logo%20development.pdf" target="_blank"
-              rel="noopener noreferrer">Logoentwicklung als PDF <span class="arrow" aria-hidden="true">↗</span></a>
+            <p>Logo Reveal | After Effects</p>
           </div>
         </div>
-        <figcaption class="film-caption"><span>Kaset — Logo-Animation</span><span>5,1 s · 1080 × 1080 · 2025</span>
-        </figcaption>
       </figure>
     </div>
 
-    <section class="project-section">
-      <div class="container split">
-        <div>
-          <h2 class="eyebrow-free-heading">Projekt</h2>
-          <div class="prose">
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et
-              dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip
-              ex ea commodo consequat.</p>
-            <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
-              Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est
-              laborum.</p>
-          </div>
-        </div>
-        <div class="kaset-pink">
-          <p>Ein Zeichen, das klingt wie eine Kassette.</p>
-          <span>Kaset · Branding 2025</span>
-        </div>
-      </div>
-    </section>
+    
 
     <section class="project-section project-section--tight">
       <div class="container">
         <h2 class="eyebrow-free-heading">App-Interface</h2>
-        <figure class="kaset-ui">
-          <img src="../assets/img/kaset/app-interface.webp"
-            alt="Kaset-App: Seitenleiste, Entdecken-Raster, Musikplayer und Lyrics-Panel" width="2000" height="1030"
-            loading="lazy">
-        </figure>
+        <div class="kaset-ui-stage" data-scroll-tilt>
+          <figure class="kaset-ui">
+            <img src="../assets/img/kaset/app-interface.webp"
+              alt="Kaset-App: Seitenleiste, Entdecken-Raster, Musikplayer und Lyrics-Panel" width="2000" height="1030"
+              loading="lazy">
+          </figure>
+        </div>
         <div class="film-caption"><span>Kaset — Desktop-Interface</span><span>Screenshot · 2025</span></div>
       </div>
     </section>
@@ -126,9 +106,8 @@
     <section class="project-section project-section--tight">
       <div class="container">
         <div class="section-head">
-          <h2 class="section-title">Zeichenentwicklung</h2>
-          <a class="text-link" href="../assets/Kaset/Kaset%20logo%20development.pdf" target="_blank"
-            rel="noopener noreferrer">PDF öffnen <span class="arrow" aria-hidden="true">↗</span></a>
+          <h2 class="section-title">Logoentwicklung</h2>
+          
         </div>
 
         <div class="pdf-gallery" data-reveal-group>
@@ -164,10 +143,7 @@
 
         <div class="kaset-doc-foot">
           <div>
-            <p class="section-note">Vier Seiten von der ersten Skizze bis zur Anwendung. Seite 4 zeigt das fertige
-              Zeichen im Einsatz. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-            <a class="text-link" href="../assets/Kaset/Kaset%20logo%20development.pdf" target="_blank"
-              rel="noopener noreferrer">Alle Seiten als PDF <span class="arrow" aria-hidden="true">↗</span></a>
+            <p class="section-note">Vier Seiten von der ersten Skizze bis zum fertigen Design im Einsatz.</p>
           </div>
           <dl class="kaset-facts">
             <div>
@@ -190,27 +166,15 @@
     <section class="project-section container">
       <div class="section-head">
         <h2 class="section-title">Weiter</h2>
-        <a class="text-link" href="video.html">Bewegte Bilder <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="text-link" href="video.html">Animationen <span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <h2 class="footer-cta">Schreib<br>mir.</h2>
-      <a class="footer-mail" href="mailto:passenbrunnersimon@gmail.com">passenbrunnersimon@gmail.com</a>
-      <div class="footer-columns">
-        <p class="footer-note">Grafikdesign, Typografie und Bewegtbild. Niederneukirchen, Oberösterreich.</p>
-        <nav class="footer-links" aria-label="Fußzeile">
-          <a href="index.html">Arbeiten</a>
-          <a href="../about.html">Über mich</a>
-          <a href="../contact.html">Kontakt</a>
-          <a href="../impressum.html">Impressum</a>
-        </nav>
-      </div>
-      <div class="footer-bottom">
-        <span>© 2026 Simon Passenbrunner</span>
-      </div>
+    <div class="footer-inner">
+      <a href="../impressum.html">Impressum &amp; Datenschutz</a>
+      <span>© 2026 Simon Passenbrunner</span>
     </div>
   </footer>
 
@@ -225,10 +189,10 @@
       </div>
     </div>
   </dialog>
-
+  <script src="../assets/js/config.js" defer></script>
   <script src="../assets/vendor/gsap/gsap.min.js" defer></script>
   <script src="../assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
-  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/site.js?v=40" defer></script>
 </body>
 
 </html>

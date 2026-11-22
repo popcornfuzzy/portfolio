@@ -4,12 +4,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="Über Simon Passenbrunner: Web &amp; Graphic Design, HTL 1 Bau und Design Linz.">
-  <meta name="theme-color" content="#f3f0e9">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#181A1B" media="(prefers-color-scheme: dark)">
   <title>Über mich — Simon Passenbrunner</title>
   <link rel="icon" href="assets/img/favicon.svg">
-  <link rel="stylesheet" href="assets/css/portfolio.css?v=19">
-  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="assets/css/portfolio.css?v=41">
 </head>
 
 <body>
@@ -20,9 +22,7 @@
       <a class="wordmark" href="index.html">Simon Passenbrunner</a>
       <nav class="tabs" aria-label="Hauptnavigation">
         <a class="tab" href="index.html">Home</a>
-        <a class="tab" href="work/index.html">Work</a>
-        <a class="tab" href="about.html" aria-current="page">About me</a>
-        <a class="tab" href="contact.html">Contact</a>
+        <a class="tab" href="about.html" aria-current="page">About</a>
       </nav>
     </div>
   </header>
@@ -57,25 +57,18 @@
     <section class="section project-section--tight">
       <div class="container about-grid">
         <div>
-          <h2 class="visually-hidden">Über mich</h2>
-          <p class="about-statement">Ich mag Gestaltung, die sich nicht erklären muss. Ein gutes Plakat ist in zwei
-            Sekunden gelesen — der Rest ist Handwerk.</p>
+          <h2 class="">Über mich</h2>
           <div class="about-prose">
             <p>Ich lerne Web- und Grafikdesign an der HTL 1 Bau und Design in Linz, Schwerpunkt Multimedia. Am
               liebsten arbeite ich an Aufgaben, bei denen eine Idee lange genug bleibt, um sie zu Ende zu denken: vom
               Zeichen über das Plakat bis zum kurzen Film.</p>
-            <p>Im August 2025 habe ich als Aushilfe in der Medikamentenbewilligung bei der Österreichischen
-              Gesundheitskasse in Linz gearbeitet. Neben der Schule beschäftige ich mich mit Videoschnitt und
-              Grafikdesign — meistens dann, wenn andere schon Feierabend haben.</p>
+            <p>Neben der Schule beschäftige ich mich mit Videoschnitt und
+              Grafikdesign</p>
           </div>
+         
+          
         </div>
-        <figure>
-          <div class="portrait" role="img" aria-label="Typografisches Selbstporträt aus den Buchstaben S und P">
-            <span aria-hidden="true">S</span>
-            <span aria-hidden="true">P</span>
-          </div>
-          <figcaption class="portrait-caption">Selbstporträt, gesetzt in Instrument Sans.</figcaption>
-        </figure>
+        
       </div>
     </section>
 
@@ -101,7 +94,7 @@
           </li>
           <li>
             <h3>Motion &amp; Video</h3>
-            <p>Bewegung mit einem ruhigen Anfang und einem Ende, das sitzt. Ohne Ton funktioniert sie trotzdem.</p>
+            <p>Bewegung mit einem ruhigen Anfang und einem Ende, das sitzt.</p>
           </li>
         </ul>
       </div>
@@ -117,9 +110,7 @@
             <p class="resume-entry"><strong>ECDL</strong>European Computer Driving Licence</p>
           </div>
           <div class="resume-col">
-            <h3>Praxis</h3>
-            <p class="resume-entry"><strong>Österreichische Gesundheitskasse, Linz</strong>August 2025 · Aushilfe in der
-              Medikamentenbewilligung</p>
+            
             <h3>Stärken</h3>
             <p class="resume-entry">Teamfähigkeit, Technikaffinität, Lernbereitschaft und Kreativität.</p>
           </div>
@@ -143,30 +134,30 @@
         </ul>
       </div>
     </section>
+
+    <section class="section project-section--tight" id="kontakt" aria-labelledby="kontakt-title">
+      <div class="container">
+        <a class="contact-mail" href="mailto:passenbrunnersimon@gmail.com">passenbrunnersimon@gmail.com</a>
+
+        
+          <nav class="contact-links" aria-label="Weitere Links">
+            <a href="work/index.html">Arbeiten ansehen <span aria-hidden="true">→</span></a>
+            <a href="impressum.html">Impressum <span aria-hidden="true">→</span></a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <h2 class="footer-cta">Schreib<br>mir.</h2>
-      <a class="footer-mail" href="mailto:passenbrunnersimon@gmail.com">passenbrunnersimon@gmail.com</a>
-      <div class="footer-columns">
-        <p class="footer-note">Grafikdesign, Typografie und Bewegtbild. Niederneukirchen, Oberösterreich.</p>
-        <nav class="footer-links" aria-label="Fußzeile">
-          <a href="work/index.html">Arbeiten</a>
-          <a href="about.html">Über mich</a>
-          <a href="contact.html">Kontakt</a>
-          <a href="impressum.html">Impressum</a>
-        </nav>
-      </div>
-      <div class="footer-bottom">
-        <span>© 2026 Simon Passenbrunner</span>
-      </div>
+    <div class="footer-inner">
+      <a href="impressum.html">Impressum &amp; Datenschutz</a>
+      <span>© 2026 Simon Passenbrunner</span>
     </div>
   </footer>
-
-  <script src="assets/vendor/gsap/gsap.min.js" defer></script>
-  <script src="assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
-  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/site.js?v=40" defer></script>
 </body>
 
 </html>

@@ -4,12 +4,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Videoarbeiten von Simon Passenbrunner: Motion Studies und Logo-Animationen.">
-  <meta name="theme-color" content="#f3f0e9">
-  <title>Bewegte Bilder — Simon Passenbrunner</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Videoarbeiten von Simon Passenbrunner: Motion Studies, Logo- und UI-Animationen.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#181A1B" media="(prefers-color-scheme: dark)">
+  <title>Animationen — Simon Passenbrunner</title>
   <link rel="icon" href="../assets/img/favicon.svg">
-  <link rel="stylesheet" href="../assets/css/portfolio.css?v=19">
-  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="../assets/css/portfolio.css?v=41">
 </head>
 
 <body>
@@ -17,13 +19,10 @@
 
   <header class="site-header">
     <div class="header-inner">
-      <a class="wordmark" href="../index.html">Simon
-        Passenbrunner</a>
+      <a class="wordmark" href="../index.html">Simon Passenbrunner</a>
       <nav class="tabs" aria-label="Hauptnavigation">
         <a class="tab" href="../index.html">Home</a>
-        <a class="tab" href="../work/index.html" aria-current="page">Work</a>
-        <a class="tab" href="../about.html">About me</a>
-        <a class="tab" href="../contact.html">Contact</a>
+        <a class="tab" href="../about.html">About</a>
       </nav>
     </div>
   </header>
@@ -31,18 +30,19 @@
   <main id="content">
     <section class="project-head container">
       <a class="back" href="index.html"><span class="arrow" aria-hidden="true">←</span>Alle Arbeiten</a>
-      <h1 class="project-title">Bewegte Bilder</h1>
+      <h1 class="project-title" data-title-anim="video">Animationen</h1>
       <div class="project-intro">
-        <p class="project-lede">Zwei Loops, zwei Temperaturen: ein Farbverlauf, der Wellen schlägt, und ein Zeichen, das sich aus
-          sechs Bändern zusammensetzt.</p>
-        <dl class="project-meta">
+        <p class="project-lede">Drei Loops, drei Aufgaben: ein Farbverlauf, der Wellen schlägt, ein Zeichen, das sich aus
+          sechs Bändern zusammensetzt, und ein Handy, das sich auflädt.</p>
+        <div class="project-aside">
+          <dl class="project-meta">
           <div>
             <dt>Jahr</dt>
             <dd>2025 — 2026</dd>
           </div>
           <div>
             <dt>Formate</dt>
-            <dd>Motion Study, Logo-Animation</dd>
+            <dd>Motion Study, Logo-Animation, UI-Animation</dd>
           </div>
           <div>
             <dt>Rolle</dt>
@@ -52,7 +52,8 @@
             <dt>Status</dt>
             <dd>Auswahl</dd>
           </div>
-        </dl>
+          </dl>
+        </div>
       </div>
     </section>
 
@@ -105,12 +106,37 @@
       </div>
     </section>
 
+    <section class="section project-section--tight">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Charging</h2>
+          <p class="section-note">Ein Versuch: das Aufladen eines Handys als Interface-Animation</p>
+        </div>
+        <div class="film-grid">
+          <figure class="film film--portrait" data-film>
+            <div class="film-media">
+              <video muted loop playsinline autoplay preload="metadata"
+                poster="../assets/img/video/charging-poster.jpg">
+                <source src="../assets/video/charging.mp4" type="video/mp4">
+                <source src="../assets/video/charging.webm" type="video/webm">
+              </video>
+            </div>
+            <figcaption class="film-caption">
+              <span>Charging — UI-Animation, 2026</span>
+              <span class="muted">6,5 s · 540 × 1200 · Loop</span>
+            </figcaption>
+          </figure>
+          <div class="film-side">
+            <p>Inspiration war mein Handy das die Animation hat, ich fand sie cool und wollte sie nachbauen in AE</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section statement">
       <div class="container split">
         <div>
-          <h2 class="section-title">Kurz und gut.</h2>
-          <p class="statement-quote" style="margin-top: 26px;">Ein Film ist fertig, wenn man nichts mehr wegschneiden
-            kann.</p>
+          <h2 class="section-title">Animationen</h2>
         </div>
         <div>
           <p class="section-note">Die Auswahl wächst mit jedem Semester. Was mich sonst beschäftigt, steht auf der
@@ -123,27 +149,14 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <h2 class="footer-cta">Schreib<br>mir.</h2>
-      <a class="footer-mail" href="mailto:passenbrunnersimon@gmail.com">passenbrunnersimon@gmail.com</a>
-      <div class="footer-columns">
-        <p class="footer-note">Grafikdesign, Typografie und Bewegtbild. Niederneukirchen, Oberösterreich.</p>
-        <nav class="footer-links" aria-label="Fußzeile">
-          <a href="index.html">Arbeiten</a>
-          <a href="../about.html">Über mich</a>
-          <a href="../contact.html">Kontakt</a>
-          <a href="../impressum.html">Impressum</a>
-        </nav>
-      </div>
-      <div class="footer-bottom">
-        <span>© 2026 Simon Passenbrunner</span>
-      </div>
+    <div class="footer-inner">
+      <a href="../impressum.html">Impressum &amp; Datenschutz</a>
+      <span>© 2026 Simon Passenbrunner</span>
     </div>
   </footer>
-
+  <script src="../assets/js/config.js" defer></script>
   <script src="../assets/vendor/gsap/gsap.min.js" defer></script>
-  <script src="../assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
-  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/site.js?v=40" defer></script>
 </body>
 
 </html>

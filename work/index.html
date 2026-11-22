@@ -4,12 +4,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="Arbeiten von Simon Passenbrunner: Typografie, App-Design und Video.">
-  <meta name="theme-color" content="#f3f0e9">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#181A1B" media="(prefers-color-scheme: dark)">
   <title>Arbeiten — Simon Passenbrunner</title>
   <link rel="icon" href="../assets/img/favicon.svg">
-  <link rel="stylesheet" href="../assets/css/portfolio.css?v=19">
-  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="../assets/css/portfolio.css?v=41">
 </head>
 
 <body>
@@ -17,99 +19,130 @@
 
   <header class="site-header">
     <div class="header-inner">
-      <a class="wordmark" href="../index.html">Simon
-        Passenbrunner</a>
+      <a class="wordmark" href="../index.html">Simon Passenbrunner</a>
       <nav class="tabs" aria-label="Hauptnavigation">
         <a class="tab" href="../index.html">Home</a>
-        <a class="tab" href="../work/index.html" aria-current="page">Work</a>
-        <a class="tab" href="../about.html">About me</a>
-        <a class="tab" href="../contact.html">Contact</a>
+        <a class="tab" href="../about.html">About</a>
       </nav>
     </div>
   </header>
 
-  <main id="content">
-    <section class="project-head container">
-      <h1 class="project-title">Arbeiten</h1>
-      <div class="project-intro">
-        <p class="project-lede">Drei Projekte, drei Zeitlichkeiten: gedruckt, gebaut, bewegt. Jedes beginnt mit einer
-          Form und endet erst, wenn sie sitzt.</p>
-        <p class="project-meta"><span>2025 — 2026<br>Auswahl</span></p>
-      </div>
-    </section>
+  <main id="content" class="work-page">
+    <header class="page-head container">
+      <h1 class="page-title">Arbeiten</h1>
+      <p class="page-note">Vier Projekte, vier Zeitlichkeiten: gedruckt, gebaut, bewegt, gepflanzt.</p>
+    </header>
 
-    <div class="container">
-      <div class="work-list" data-reveal-group>
-        <a class="work-row reveal" href="typography.html">
-          <div class="work-row-copy">
-            <h2 class="work-row-title">Drei Plakate</h2>
-            <p class="work-row-meta">Typografie · A3-Serie · 2026</p>
-            <p class="work-row-desc">Drei Schriftplakate zwischen Schweizer Grotesk, runder Display-Schrift und
-              einem Ereignis namens Thunder. Gedruckt für die Wand.</p>
-          </div>
-          <div class="work-row-media">
-            <div class="poster-stack" aria-hidden="true">
-              <img class="poster-img" src="../assets/img/typoplakate/poster-1.png" alt="" width="1754"
-                height="2480" loading="lazy">
-              <img class="poster-img" src="../assets/img/typoplakate/poster-2.png" alt="" width="1754"
-                height="2480" loading="lazy">
-              <img class="poster-img" src="../assets/img/typoplakate/poster-3.png" alt="" width="1754"
-                height="2480" loading="lazy">
+    <section class="container" aria-label="Arbeiten im Überblick">
+            <div class="carousel" data-carousel>
+        <button class="carousel-arrow" type="button" data-carousel-prev aria-label="Vorherige Arbeit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M15 5 8 12l7 7" />
+          </svg>
+        </button>
+
+        <div class="carousel-stage">
+          <div class="carousel-track" data-carousel-track>
+            <div class="carousel-cell">
+              <a class="slide slide--posters is-current" href="typography.html" data-slide
+                data-title="Drei Plakate" data-meta="Typografie · A3-Serie · 2026" aria-label="Drei Plakate öffnen">
+                <span class="poster-stack" aria-hidden="true">
+                  <img src="../assets/img/typoplakate/poster-1.png" alt="" width="1754" height="2480">
+                  <img src="../assets/img/typoplakate/poster-2.png" alt="" width="1754" height="2480">
+                  <img src="../assets/img/typoplakate/poster-3.png" alt="" width="1754" height="2480">
+                </span>
+              </a>
+            </div>
+
+            <div class="carousel-cell">
+              <a class="slide" href="kaset.html" data-slide data-title="Kaset"
+                data-meta="Eigenes Projekt · App &amp; Branding · 2025">
+                <img src="../assets/img/kaset/poster.jpg"
+                  alt="Kaset App-Icon: weißes Kassetten-Symbol auf rosa Farbverlauf" width="1080" height="1080">
+              </a>
+            </div>
+
+            <div class="carousel-cell">
+              <a class="slide" href="video.html" data-slide data-title="Animationen"
+                data-meta="Video · Motion · 2026" aria-label="Animationen öffnen">
+                <video src="../assets/video/farbverlauf.mp4" poster="../assets/img/video/farbverlauf-poster.png"
+                  width="1920" height="1080" muted loop playsinline autoplay preload="metadata" tabindex="-1"
+                  aria-hidden="true"></video>
+              </a>
+            </div>
+
+            <div class="carousel-cell">
+              <a class="slide" href="plantspot.html" data-slide data-title="Plantspot"
+                data-meta="App-Design · UI · 2024" aria-label="Plantspot öffnen">
+                <img src="../assets/img/plantspot/billboard.jpg"
+                  alt="Plantspot-Kampagnenmotiv: Plakatwand mit Schriftzug und zwei Smartphones" width="1800"
+                  height="1017">
+              </a>
             </div>
           </div>
-        </a>
+        </div>
 
-        <a class="work-row work-row--kaset work-row--flip reveal" href="kaset.html">
-          <div class="work-row-copy">
-            <h2 class="work-row-title">Kaset</h2>
-            <p class="work-row-meta">Eigenes Projekt · App &amp; Branding · 2025</p>
-            <p class="work-row-desc">Ein eigenes App-Projekt von der Skizze bis zur Animation: Zeichen, Farbe,
-              Oberfläche und ein kurzer Film, der die Marke in Bewegung zeigt.</p>
-          </div>
-          <div class="work-row-media">
-            <img src="../assets/img/kaset/poster.jpg" alt="Kaset App-Icon: weißes Kassetten-Symbol auf rosa Farbverlauf"
-              width="1080" height="1080">
-          </div>
-        </a>
-
-        <a class="work-row work-row--video reveal" href="video.html">
-          <div class="work-row-copy">
-            <h2 class="work-row-title">Bewegte Bilder</h2>
-            <p class="work-row-meta">Video · Motion · 2026</p>
-            <p class="work-row-desc">Drei Loops: ein Farbverlauf aus After Effects, die Kaset-Logo-Animation und
-              eine Lyrics-Studie. Bewegung mit ruhigem Anfang und einem Ende, das sitzt.</p>
-          </div>
-          <div class="work-row-media">
-            <video src="../assets/video/kaset-logo.mp4" poster="../assets/img/kaset/poster.jpg" muted
-              loop playsinline autoplay preload="metadata" tabindex="-1" aria-hidden="true"></video>
-          </div>
-        </a>
+        <button class="carousel-arrow" type="button" data-carousel-next aria-label="Nächste Arbeit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
       </div>
-    </div>
+
+      <div class="carousel-foot" aria-live="polite">
+        <p class="carousel-title" data-carousel-title>Drei Plakate</p>
+        <p class="carousel-meta" data-carousel-meta>Typografie · A3-Serie · 2026</p>
+        <p class="carousel-count" data-carousel-count>01 / 04</p>
+      </div>
+
+      <ol class="work-index">
+        <li>
+          <a href="typography.html" data-transition>
+            <span class="work-index-num">01</span>
+            <span class="work-index-title">Drei Plakate</span>
+            <span class="work-index-meta">Typografie · A3-Serie</span>
+            <span class="work-index-year">2026</span>
+          </a>
+        </li>
+        <li>
+          <a href="kaset.html" data-transition>
+            <span class="work-index-num">02</span>
+            <span class="work-index-title">Kaset</span>
+            <span class="work-index-meta">App &amp; Branding</span>
+            <span class="work-index-year">2025</span>
+          </a>
+        </li>
+        <li>
+          <a href="video.html" data-transition>
+            <span class="work-index-num">03</span>
+            <span class="work-index-title">Animationen</span>
+            <span class="work-index-meta">Video · Motion</span>
+            <span class="work-index-year">2026</span>
+          </a>
+        </li>
+        <li>
+          <a href="plantspot.html" data-transition>
+            <span class="work-index-num">04</span>
+            <span class="work-index-title">Plantspot</span>
+            <span class="work-index-meta">App-Design · UI</span>
+            <span class="work-index-year">2024</span>
+          </a>
+        </li>
+      </ol>
+    </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <h2 class="footer-cta">Schreib<br>mir.</h2>
-      <a class="footer-mail" href="mailto:passenbrunnersimon@gmail.com">passenbrunnersimon@gmail.com</a>
-      <div class="footer-columns">
-        <p class="footer-note">Grafikdesign, Typografie und Bewegtbild. Niederneukirchen, Oberösterreich.</p>
-        <nav class="footer-links" aria-label="Fußzeile">
-          <a href="index.html">Arbeiten</a>
-          <a href="../about.html">Über mich</a>
-          <a href="../contact.html">Kontakt</a>
-          <a href="../impressum.html">Impressum</a>
-        </nav>
-      </div>
-      <div class="footer-bottom">
-        <span>© 2026 Simon Passenbrunner</span>
-      </div>
+    <div class="footer-inner">
+      <a href="../impressum.html">Impressum &amp; Datenschutz</a>
+      <span>© 2026 Simon Passenbrunner</span>
     </div>
   </footer>
-
   <script src="../assets/vendor/gsap/gsap.min.js" defer></script>
-  <script src="../assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
-  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/config.js" defer></script>
+  <script src="../assets/js/site.js?v=40" defer></script>
 </body>
 
 </html>
