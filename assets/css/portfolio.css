@@ -312,6 +312,18 @@ main {
   object-fit: contain;
 }
 
+/* Square artwork (Kaset icon) is cropped to fill the whole carousel frame. */
+.slide--fill {
+  width: 100%;
+}
+
+.slide--fill img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
 /* The poster and motion projects: three sheets in one stack, spread on hover. */
 .slide--posters,
 .slide--motion {
