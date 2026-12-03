@@ -596,6 +596,28 @@ main {
   letter-spacing: -.016em;
 }
 
+.quiet-link {
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--muted);
+  transition: color .2s ease, text-decoration-color .2s ease;
+}
+
+.quiet-link:hover {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+
+.quiet-link-icon {
+  display: inline-block;
+  width: .88em;
+  height: .88em;
+  margin-left: .3em;
+  vertical-align: -.16em;
+}
+
 .project-aside {
   display: grid;
   gap: clamp(22px, 3vw, 34px);
